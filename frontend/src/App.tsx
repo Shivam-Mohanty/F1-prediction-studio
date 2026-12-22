@@ -1,15 +1,18 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { f1Api } from './api/client';
 import { Navbar } from './components/Navbar';
+import { RaceSelector } from './components/RaceSelector';
 import { ErrorBanner } from './components/StatusViews';
+import { ORBIT_FONTS } from './components/ui/orbit-fonts';
 import { BacktestPage } from './pages/BacktestPage';
 import { GlobePage } from './pages/GlobePage';
+import { HeroPage } from './pages/HeroPage';
 import { PredictorPage } from './pages/PredictorPage';
 import { TelemetryPage } from './pages/TelemetryPage';
 import type { ActiveTab, HealthResponse, RaceSummary } from './types/f1';
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<ActiveTab>('predictor');
+  const [activeTab, setActiveTab] = useState<ActiveTab>('hero');
   const [health, setHealth] = useState<HealthResponse | null>(null);
   const [seasons, setSeasons] = useState<number[]>([2025, 2024]);
   const [selectedSeason, setSelectedSeason] = useState<number>(2025);
@@ -103,65 +106,76 @@ export default function App() {
   };
 
   return (
-    <div className="pit-bg-grid flex min-h-screen flex-col">
-      <Navbar
-        activeTab={activeTab}
-        onTabChange={setActiveTab}
-        seasons={seasons}
-        selectedSeason={selectedSeason}
-        onSeasonChange={setSelectedSeason}
-        races={races}
-        selectedRound={selectedRound}
-        onRoundChange={setSelectedRound}
-        health={health}
-        loadingRaces={loadingRaces}
-      />
-
-      <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-6 sm:px-6">
-        {bootError && (
-          <div className="mb-6">
-            <ErrorBanner
-              title="Backend Connection Issue"
-              message={bootError}
-            />
-          </div>
-        )}
-
-        {activeTab === 'predictor' && (
-          <PredictorPage
-            season={selectedSeason}
-            round={selectedRound}
-            raceSummary={activeRaceSummary}
-          />
-        )}
-
-        {activeTab === 'telemetry' && (
-          <TelemetryPage
-            season={selectedSeason}
-            round={selectedRound}
-            raceSummary={activeRaceSummary}
-          />
-        )}
-
-        {activeTab === 'backtest' && (
-          <BacktestPage
-            seasons={seasons}
+    <>
+      <style>{ORBIT_FONTS}</style>
+      {activeTab === 'hero' ? (
+        <HeroPage onNavigate={(target) => setActiveTab(target)} />
+      ) : (
+        <div className="pit-bg-grid flex min-h-screen flex-col bg-black text-white">
+          <Navbar
+            activeTab={activeTab}
+            onTabChange={setActiveTab}
             selectedSeason={selectedSeason}
-            onSeasonChange={setSelectedSeason}
+            activeRace={activeRaceSummary}
+            health={health}
           />
-        )}
 
-        {activeTab === 'globe' && (
-          <GlobePage onAnalyzeRace={handleAnalyzeRace} />
-        )}
-      </main>
+          <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-8 sm:px-6 lg:px-8">
+            {bootError && (
+              <div className="mb-6">
+                <ErrorBanner
+                  title="Backend Connection Issue"
+                  message={bootError}
+                />
+              </div>
+            )}
 
-      <footer
-        className="border-t py-4 text-center text-xs text-[var(--text-muted)]"
-        style={{ borderColor: 'var(--border-subtle)' }}
-      >
-        F1 Prediction &amp; Telemetry Studio • Pit-Wall Analytics Engine
-      </footer>
-    </div>
+            {(activeTab === 'predictor' || activeTab === 'telemetry') && (
+              <RaceSelector
+                seasons={seasons}
+                selectedSeason={selectedSeason}
+                onSeasonChange={setSelectedSeason}
+                races={races}
+                selectedRound={selectedRound}
+                onRoundChange={setSelectedRound}
+                loadingRaces={loadingRaces}
+              />
+            )}
+
+            {activeTab === 'predictor' && (
+              <PredictorPage
+                season={selectedSeason}
+                round={selectedRound}
+                raceSummary={activeRaceSummary}
+              />
+            )}
+
+            {activeTab === 'telemetry' && (
+              <TelemetryPage
+                season={selectedSeason}
+                round={selectedRound}
+                raceSummary={activeRaceSummary}
+              />
+            )}
+
+            {activeTab === 'backtest' && (
+              <BacktestPage
+                seasons={seasons}
+                selectedSeason={selectedSeason}
+                onSeasonChange={setSelectedSeason}
+              />
+            )}
+
+            {activeTab === 'globe' && (
+              <GlobePage onAnalyzeRace={handleAnalyzeRace} />
+            )}
+          </main>
+
+          <footer className="border-t border-white/[0.06] py-5 text-center text-xs text-zinc-500">
+            Apex° F1 Prediction &amp; Telemetry Studio • Post-Qualifying ML &amp; Circuit Analytics
+          </footer>
+        </div>
+      )}
+    </>
   );
 }

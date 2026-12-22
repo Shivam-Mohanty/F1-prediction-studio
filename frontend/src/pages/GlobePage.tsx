@@ -155,23 +155,26 @@ export function GlobePage({ onAnalyzeRace }: GlobePageProps) {
 
   return (
     <div className="space-y-5">
-      {/* Page Header */}
-      <div className="flex flex-wrap items-center justify-between gap-4">
+      {/* Editorial Page Header */}
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-white/[0.06] pb-5">
         <div>
           <span
-            className="mono-num rounded px-2 py-0.5 text-xs font-bold uppercase tracking-wider"
+            className="mono-num rounded-full px-3 py-0.5 text-[11px] font-semibold uppercase tracking-wider"
             style={{
               backgroundColor: 'var(--accent-primary-soft)',
-              color: 'var(--accent-primary)',
+              color: '#ff4d4d',
               border: '1px solid var(--accent-primary-border)',
             }}
           >
             3D Global Circuit Explorer
           </span>
-          <h2 className="mt-1.5 text-xl font-bold tracking-tight text-[var(--text-primary)] sm:text-2xl">
-            F1 Circuit Globe &amp; Track DNA Dossier
+          <h2 className="font-editorial mt-2 text-3xl font-medium tracking-tight text-white sm:text-4xl">
+            Circuit Globe{' '}
+            <span className="italic text-zinc-400">
+              {circuits.length || 33} World Tracks
+            </span>
           </h2>
-          <p className="text-xs text-[var(--text-secondary)]">
+          <p className="mt-1 text-xs text-zinc-400 sm:text-sm">
             Drag to spin the globe or click any Grand Prix pin to fly in and inspect historical winners, qualifying records, and track facts.
           </p>
         </div>
@@ -180,12 +183,7 @@ export function GlobePage({ onAnalyzeRace }: GlobePageProps) {
           <button
             type="button"
             onClick={() => setSelectedCircuitId(null)}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-md px-3.5 py-2 text-xs font-semibold transition-colors hover:bg-[var(--bg-card-hover)]"
-            style={{
-              backgroundColor: 'var(--bg-elevated)',
-              color: 'var(--text-primary)',
-              border: '1px solid var(--border-default)',
-            }}
+            className="btn-pill-secondary inline-flex cursor-pointer items-center gap-1.5 px-4 py-2 text-xs"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             Reset View
@@ -260,28 +258,23 @@ export function GlobePage({ onAnalyzeRace }: GlobePageProps) {
                     key={c.circuit_id}
                     type="button"
                     onClick={() => setSelectedCircuitId(c.circuit_id)}
-                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium transition-all"
-                    style={{
-                      backgroundColor: active
-                        ? 'var(--accent-primary)'
-                        : 'var(--bg-surface)',
-                      color: active ? '#FFFFFF' : 'var(--text-secondary)',
-                      border: `1px solid ${
-                        active ? 'var(--accent-primary)' : 'var(--border-subtle)'
-                      }`,
-                    }}
+                    className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1 text-xs transition-all ${
+                      active
+                        ? 'bg-white font-semibold text-black shadow-sm'
+                        : 'border border-white/[0.08] bg-[#0C0D12] font-medium text-zinc-400 hover:border-white/20 hover:text-white'
+                    }`}
                   >
                     <span
                       className="h-2 w-2 rounded-full"
                       style={{
-                        backgroundColor: active ? '#FFFFFF' : leaderColor,
+                        backgroundColor: active ? '#e10600' : leaderColor,
                       }}
                     />
                     <span>{c.locality || c.country}</span>
                     {c.top_winner && (
                       <span
                         className="mono-num text-[10px] font-bold"
-                        style={{ opacity: active ? 0.9 : 0.7 }}
+                        style={{ opacity: active ? 0.75 : 0.65 }}
                       >
                         {c.top_winner.driver_code}
                       </span>
@@ -459,8 +452,7 @@ export function GlobePage({ onAnalyzeRace }: GlobePageProps) {
                           selectedSummary.latest_round
                         )
                       }
-                      className="inline-flex cursor-pointer items-center gap-1.5 rounded-md px-3 py-2 text-xs font-bold text-white transition-opacity hover:opacity-90"
-                      style={{ backgroundColor: 'var(--accent-primary)' }}
+                      className="btn-pill-primary inline-flex cursor-pointer items-center gap-1.5 px-4 py-2 text-xs"
                     >
                       <span>Analyze Latest Race in Predictor</span>
                       <ArrowRight className="h-3.5 w-3.5" />

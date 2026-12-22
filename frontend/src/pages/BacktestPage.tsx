@@ -132,46 +132,41 @@ export function BacktestPage({
 
   return (
     <div className="space-y-6">
-      {/* Header & Season Selector */}
-      <div className="flex flex-wrap items-center justify-between gap-4">
+      {/* Editorial Header & Season Selector */}
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-white/[0.06] pb-5">
         <div>
           <span
-            className="mono-num rounded px-2 py-0.5 text-xs font-bold uppercase tracking-wider"
+            className="mono-num rounded-full px-3 py-0.5 text-[11px] font-semibold uppercase tracking-wider"
             style={{
               backgroundColor: 'var(--accent-primary-soft)',
-              color: 'var(--accent-primary)',
+              color: '#ff4d4d',
               border: '1px solid var(--accent-primary-border)',
             }}
           >
-            Out-of-Sample Evaluation
+            Out-of-Sample Evaluation • {selectedSeason}
           </span>
-          <h2 className="mt-1.5 text-xl font-bold tracking-tight text-[var(--text-primary)] sm:text-2xl">
-            {selectedSeason} Model Backtest Tracker
+          <h2 className="font-editorial mt-2 text-3xl font-medium tracking-tight text-white sm:text-4xl">
+            Model Backtest{' '}
+            <span className="italic text-zinc-400">Walk-Forward Audit</span>
           </h2>
-          <p className="text-xs text-[var(--text-secondary)]">
+          <p className="mt-1 text-xs text-zinc-400 sm:text-sm">
             Comparing LightGBM + Monte Carlo race predictions against the Qualifying / Grid baseline.
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
-          <span className="text-xs font-semibold text-[var(--text-secondary)]">
-            Backtest Season:
-          </span>
-          <div className="flex flex-wrap gap-1.5">
+        <div className="flex items-center gap-2.5">
+          <span className="text-xs font-medium text-zinc-500">Season:</span>
+          <div className="flex flex-wrap gap-1 rounded-full border border-white/[0.1] bg-[#0C0D12] p-1">
             {seasons.slice(0, 6).map((yr) => (
               <button
                 key={yr}
                 type="button"
                 onClick={() => onSeasonChange(yr)}
-                className="mono-num cursor-pointer rounded-md px-3 py-1.5 text-xs font-bold transition-colors"
-                style={{
-                  backgroundColor:
-                    yr === selectedSeason
-                      ? 'var(--accent-primary)'
-                      : 'var(--bg-card)',
-                  color: yr === selectedSeason ? '#FFFFFF' : 'var(--text-secondary)',
-                  border: '1px solid var(--border-subtle)',
-                }}
+                className={`mono-num cursor-pointer rounded-full px-3 py-1 text-xs transition-colors ${
+                  yr === selectedSeason
+                    ? 'bg-white font-semibold text-black shadow-sm'
+                    : 'font-medium text-zinc-400 hover:bg-white/[0.06] hover:text-white'
+                }`}
               >
                 {yr}
               </button>

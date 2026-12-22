@@ -209,15 +209,15 @@ export function PredictorPage({ season, round, raceSummary }: PredictorPageProps
 
   return (
     <div className="space-y-6">
-      {/* Race Context Header */}
-      <div className="flex flex-wrap items-center justify-between gap-4">
+      {/* Race Context Editorial Header */}
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-white/[0.06] pb-5">
         <div>
           <div className="flex flex-wrap items-center gap-2.5">
             <span
-              className="mono-num rounded px-2 py-0.5 text-xs font-bold uppercase tracking-wider"
+              className="mono-num rounded-full px-3 py-0.5 text-[11px] font-semibold uppercase tracking-wider"
               style={{
                 backgroundColor: 'var(--accent-primary-soft)',
-                color: 'var(--accent-primary)',
+                color: '#ff4d4d',
                 border: '1px solid var(--accent-primary-border)',
               }}
             >
@@ -225,7 +225,7 @@ export function PredictorPage({ season, round, raceSummary }: PredictorPageProps
             </span>
             {isSimulated && (
               <span
-                className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold"
+                className="inline-flex items-center gap-1 rounded-full px-3 py-0.5 text-[11px] font-semibold"
                 style={{
                   backgroundColor: 'var(--status-warning-soft)',
                   color: 'var(--status-warning)',
@@ -237,28 +237,26 @@ export function PredictorPage({ season, round, raceSummary }: PredictorPageProps
               </span>
             )}
             {simulating && (
-              <span className="text-xs font-medium text-[var(--text-muted)]">
+              <span className="text-xs font-medium text-zinc-500">
                 Recalculating...
               </span>
             )}
           </div>
-          <h2 className="mt-1.5 text-xl font-bold tracking-tight text-[var(--text-primary)] sm:text-2xl">
-            {data?.race_name ?? raceSummary?.race_name ?? `Round ${round}`}
+          <h2 className="font-editorial mt-2 text-3xl font-medium tracking-tight text-white sm:text-4xl">
+            Race Predictor{' '}
+            <span className="italic text-zinc-400">Post-Qualifying Odds</span>
           </h2>
-          <p className="text-xs text-[var(--text-secondary)] sm:text-sm">
-            {data?.circuit_name ?? raceSummary?.circuit_name}
+          <p className="mt-1 text-xs text-zinc-400 sm:text-sm">
+            <span className="font-medium text-zinc-200">
+              {data?.race_name ?? raceSummary?.race_name ?? `Round ${round}`}
+            </span>{' '}
+            — {data?.circuit_name ?? raceSummary?.circuit_name}
             {data?.race_date ? ` • ${data.race_date}` : ''}
           </p>
         </div>
 
-        <div className="flex items-center gap-2 text-xs text-[var(--text-secondary)]">
-          <span
-            className="rounded-md px-2.5 py-1 font-medium"
-            style={{
-              backgroundColor: 'var(--bg-card)',
-              border: '1px solid var(--border-subtle)',
-            }}
-          >
+        <div className="flex items-center gap-2 text-xs text-zinc-400">
+          <span className="rounded-full border border-white/[0.1] bg-[#0C0D12] px-3.5 py-1.5 font-medium text-zinc-300">
             {hasActualResults ? 'Completed Race (Backtest View)' : 'Pre-Race Forecast'}
           </span>
         </div>
@@ -409,12 +407,7 @@ export function PredictorPage({ season, round, raceSummary }: PredictorPageProps
             type="button"
             onClick={handleResetSimulation}
             disabled={!isSimulated}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-40"
-            style={{
-              backgroundColor: 'var(--bg-elevated)',
-              color: 'var(--text-primary)',
-              border: '1px solid var(--border-default)',
-            }}
+            className="btn-pill-secondary inline-flex cursor-pointer items-center gap-1.5 px-3.5 py-1.5 text-xs disabled:cursor-not-allowed disabled:opacity-35"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             Reset All
@@ -546,8 +539,7 @@ export function PredictorPage({ season, round, raceSummary }: PredictorPageProps
               <button
                 type="button"
                 onClick={handleAddOverride}
-                className="inline-flex cursor-pointer items-center gap-1 rounded-md px-3 py-1.5 text-xs font-semibold text-white transition-opacity hover:opacity-90"
-                style={{ backgroundColor: 'var(--accent-primary)' }}
+                className="btn-pill-primary inline-flex cursor-pointer items-center gap-1 px-4 py-1.5 text-xs"
               >
                 <Plus className="h-3.5 w-3.5" />
                 Apply
@@ -785,7 +777,7 @@ function PredictionTableRow({
 
       {/* Expanded Factor Detail Row */}
       {isExpanded && (
-        <tr style={{ backgroundColor: 'rgba(15, 20, 30, 0.7)' }}>
+        <tr style={{ backgroundColor: 'rgba(8, 9, 13, 0.85)' }}>
           <td colSpan={hasActualResults ? 9 : 8} className="px-6 py-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">

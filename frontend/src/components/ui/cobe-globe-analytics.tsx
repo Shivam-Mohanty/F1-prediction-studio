@@ -153,9 +153,9 @@ export function CobeGlobeAnalytics({
         mapSamples: 18000,
         mapBrightness: 6,
         mapBaseBrightness: 0.08,
-        baseColor: [0.12, 0.16, 0.24],
+        baseColor: [0.1, 0.11, 0.15],
         markerColor: [0.88, 0.02, 0.0],
-        glowColor: [0.14, 0.19, 0.28],
+        glowColor: [0.12, 0.13, 0.18],
         markerElevation: 0.02,
         markers: markersRef.current,
         arcs: [],
@@ -251,14 +251,14 @@ export function CobeGlobeAnalytics({
               display: 'inline-flex',
               alignItems: 'center',
               gap: '0.35rem',
-              padding: isSelected ? '0.3rem 0.55rem' : '0.2rem 0.42rem',
+              padding: isSelected ? '0.3rem 0.6rem' : '0.2rem 0.45rem',
               background: isSelected
-                ? 'rgba(21, 27, 39, 0.96)'
-                : 'rgba(11, 14, 20, 0.84)',
+                ? 'rgba(18, 19, 24, 0.96)'
+                : 'rgba(10, 11, 15, 0.9)',
               border: isSelected
                 ? '1.5px solid var(--accent-primary)'
                 : '1px solid rgba(255, 255, 255, 0.14)',
-              borderRadius: 6,
+              borderRadius: 9999,
               boxShadow: isSelected
                 ? '0 0 14px rgba(225, 6, 0, 0.45)'
                 : '0 2px 8px rgba(0, 0, 0, 0.45)',

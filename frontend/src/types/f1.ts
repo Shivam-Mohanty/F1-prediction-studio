@@ -302,4 +302,4 @@ export interface CircuitDetailResponse {
   facts: string[];
 }
 
-export type ActiveTab = 'predictor' | 'telemetry' | 'backtest' | 'globe';
+export type ActiveTab = 'hero' | 'predictor' | 'telemetry' | 'backtest' | 'globe';

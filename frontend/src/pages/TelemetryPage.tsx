@@ -293,65 +293,55 @@ export function TelemetryPage({ season, round, raceSummary }: TelemetryPageProps
 
   return (
     <div className="space-y-6">
-      {/* Header & Sub-View Switcher */}
-      <div className="flex flex-wrap items-center justify-between gap-4">
+      {/* Editorial Header & Sub-View Switcher */}
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-white/[0.06] pb-5">
         <div>
           <span
-            className="mono-num rounded px-2 py-0.5 text-xs font-bold uppercase tracking-wider"
+            className="mono-num rounded-full px-3 py-0.5 text-[11px] font-semibold uppercase tracking-wider"
             style={{
               backgroundColor: 'var(--accent-primary-soft)',
-              color: 'var(--accent-primary)',
+              color: '#ff4d4d',
               border: '1px solid var(--accent-primary-border)',
             }}
           >
             FastF1 Telemetry • {season} R{round}
           </span>
-          <h2 className="mt-1.5 text-xl font-bold tracking-tight text-[var(--text-primary)] sm:text-2xl">
-            {raceSummary?.race_name ?? `Round ${round}`} — Telemetry &amp; Pace Explorer
+          <h2 className="font-editorial mt-2 text-3xl font-medium tracking-tight text-white sm:text-4xl">
+            Telemetry &amp; Pace{' '}
+            <span className="italic text-zinc-400">Lap-by-Lap Analysis</span>
           </h2>
-          <p className="text-xs text-[var(--text-secondary)]">
-            High-resolution speed traces, lap delta analysis, tire strategies, and clean race pace.
+          <p className="mt-1 text-xs text-zinc-400 sm:text-sm">
+            <span className="font-medium text-zinc-200">
+              {raceSummary?.race_name ?? `Round ${round}`}
+            </span>{' '}
+            — High-resolution speed traces, lap delta analysis, tire strategies, and clean race pace.
           </p>
         </div>
 
-        {/* Sub-view Toggle */}
-        <div
-          className="flex items-center gap-1 rounded-lg p-1"
-          style={{
-            backgroundColor: 'var(--bg-surface)',
-            border: '1px solid var(--border-subtle)',
-          }}
-        >
+        {/* Sub-view Pill Toggle */}
+        <div className="flex items-center gap-1 rounded-full border border-white/[0.1] bg-[#0C0D12] p-1">
           <button
             type="button"
             onClick={() => setSubView('compare')}
-            className="flex cursor-pointer items-center gap-2 rounded-md px-3.5 py-1.5 text-xs font-semibold transition-all sm:text-sm"
-            style={{
-              backgroundColor:
-                subView === 'compare' ? 'var(--bg-elevated)' : 'transparent',
-              color:
-                subView === 'compare'
-                  ? 'var(--text-primary)'
-                  : 'var(--text-secondary)',
-            }}
+            className={`flex cursor-pointer items-center gap-2 rounded-full px-4 py-1.5 text-xs transition-all sm:text-[13px] ${
+              subView === 'compare'
+                ? 'bg-white font-semibold text-black shadow-sm'
+                : 'font-medium text-zinc-400 hover:bg-white/[0.06] hover:text-white'
+            }`}
           >
-            <Gauge className="h-4 w-4" />
+            <Gauge className="h-3.5 w-3.5" />
             Qualifying Lap Comparison
           </button>
           <button
             type="button"
             onClick={() => setSubView('pace')}
-            className="flex cursor-pointer items-center gap-2 rounded-md px-3.5 py-1.5 text-xs font-semibold transition-all sm:text-sm"
-            style={{
-              backgroundColor:
-                subView === 'pace' ? 'var(--bg-elevated)' : 'transparent',
-              color:
-                subView === 'pace'
-                  ? 'var(--text-primary)'
-                  : 'var(--text-secondary)',
-            }}
+            className={`flex cursor-pointer items-center gap-2 rounded-full px-4 py-1.5 text-xs transition-all sm:text-[13px] ${
+              subView === 'pace'
+                ? 'bg-white font-semibold text-black shadow-sm'
+                : 'font-medium text-zinc-400 hover:bg-white/[0.06] hover:text-white'
+            }`}
           >
-            <Layers className="h-4 w-4" />
+            <Layers className="h-3.5 w-3.5" />
             Race Pace &amp; Tire Stints
           </button>
         </div>
@@ -724,15 +714,11 @@ export function TelemetryPage({ season, round, raceSummary }: TelemetryPageProps
                   key={sess}
                   type="button"
                   onClick={() => setPaceSession(sess)}
-                  className="cursor-pointer rounded-md px-3 py-1.5 text-xs font-semibold transition-colors"
-                  style={{
-                    backgroundColor:
-                      paceSession === sess
-                        ? 'var(--accent-primary)'
-                        : 'var(--bg-elevated)',
-                    color:
-                      paceSession === sess ? '#FFFFFF' : 'var(--text-secondary)',
-                  }}
+                  className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs transition-colors ${
+                    paceSession === sess
+                      ? 'bg-white font-semibold text-black shadow-sm'
+                      : 'border border-white/10 bg-white/[0.04] font-medium text-zinc-400 hover:text-white'
+                  }`}
                 >
                   {sess === 'R' ? 'Race (R)' : 'Practice 2 (FP2)'}
                 </button>
