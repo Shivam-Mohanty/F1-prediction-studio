@@ -1,0 +1,457 @@
+{
+  "season": 2026,
+  "rounds_evaluated": 23,
+  "model": {
+    "winner_accuracy": 0.4783,
+    "podium_overlap_avg": 1.8261,
+    "mae_position": 3.3924,
+    "brier_score_win": 0.0304,
+    "spearman_corr_avg": 0.7014
+  },
+  "baseline": {
+    "winner_accuracy": 0.6522,
+    "podium_overlap_avg": 1.7826,
+    "mae_position": 3.5296,
+    "brier_score_win": 0.0316,
+    "spearman_corr_avg": 0.6516
+  },
+  "races": [
+    {
+      "round": 1,
+      "race_name": "Australian Grand Prix",
+      "predicted_winner": "RUS",
+      "actual_winner": "RUS",
+      "winner_correct": true,
+      "predicted_podium": [
+        "RUS",
+        "ANT",
+        "HAD"
+      ],
+      "actual_podium": [
+        "RUS",
+        "ANT",
+        "LEC"
+      ],
+      "podium_overlap": 2,
+      "mae": 4.234
+    },
+    {
+      "round": 2,
+      "race_name": "Chinese Grand Prix",
+      "predicted_winner": "ANT",
+      "actual_winner": "ANT",
+      "winner_correct": true,
+      "predicted_podium": [
+        "ANT",
+        "RUS",
+        "LEC"
+      ],
+      "actual_podium": [
+        "ANT",
+        "RUS",
+        "HAM"
+      ],
+      "podium_overlap": 2,
+      "mae": 4.397
+    },
+    {
+      "round": 3,
+      "race_name": "Japanese Grand Prix",
+      "predicted_winner": "RUS",
+      "actual_winner": "ANT",
+      "winner_correct": false,
+      "predicted_podium": [
+        "RUS",
+        "ANT",
+        "LEC"
+      ],
+      "actual_podium": [
+        "ANT",
+        "PIA",
+        "LEC"
+      ],
+      "podium_overlap": 2,
+      "mae": 2.811
+    },
+    {
+      "round": 4,
+      "race_name": "Miami Grand Prix",
+      "predicted_winner": "ANT",
+      "actual_winner": "ANT",
+      "winner_correct": true,
+      "predicted_podium": [
+        "ANT",
+        "RUS",
+        "VER"
+      ],
+      "actual_podium": [
+        "ANT",
+        "NOR",
+        "PIA"
+      ],
+      "podium_overlap": 1,
+      "mae": 3.359
+    },
+    {
+      "round": 5,
+      "race_name": "Canadian Grand Prix",
+      "predicted_winner": "RUS",
+      "actual_winner": "ANT",
+      "winner_correct": false,
+      "predicted_podium": [
+        "RUS",
+        "ANT",
+        "HAM"
+      ],
+      "actual_podium": [
+        "ANT",
+        "HAM",
+        "VER"
+      ],
+      "podium_overlap": 2,
+      "mae": 4.577
+    },
+    {
+      "round": 6,
+      "race_name": "Monaco Grand Prix",
+      "predicted_winner": "ANT",
+      "actual_winner": "ANT",
+      "winner_correct": true,
+      "predicted_podium": [
+        "ANT",
+        "RUS",
+        "HAM"
+      ],
+      "actual_podium": [
+        "ANT",
+        "HAM",
+        "HAD"
+      ],
+      "podium_overlap": 2,
+      "mae": 5.298
+    },
+    {
+      "round": 7,
+      "race_name": "Barcelona Grand Prix",
+      "predicted_winner": "ANT",
+      "actual_winner": "HAM",
+      "winner_correct": false,
+      "predicted_podium": [
+        "ANT",
+        "RUS",
+        "HAM"
+      ],
+      "actual_podium": [
+        "HAM",
+        "RUS",
+        "NOR"
+      ],
+      "podium_overlap": 2,
+      "mae": 3.867
+    },
+    {
+      "round": 8,
+      "race_name": "Austrian Grand Prix",
+      "predicted_winner": "RUS",
+      "actual_winner": "RUS",
+      "winner_correct": true,
+      "predicted_podium": [
+        "RUS",
+        "HAM",
+        "ANT"
+      ],
+      "actual_podium": [
+        "RUS",
+        "VER",
+        "ANT"
+      ],
+      "podium_overlap": 2,
+      "mae": 2.662
+    },
+    {
+      "round": 9,
+      "race_name": "British Grand Prix",
+      "predicted_winner": "ANT",
+      "actual_winner": "LEC",
+      "winner_correct": false,
+      "predicted_podium": [
+        "ANT",
+        "HAM",
+        "RUS"
+      ],
+      "actual_podium": [
+        "LEC",
+        "RUS",
+        "HAM"
+      ],
+      "podium_overlap": 2,
+      "mae": 4.173
+    },
+    {
+      "round": 10,
+      "race_name": "Belgian Grand Prix",
+      "predicted_winner": "HAM",
+      "actual_winner": "ANT",
+      "winner_correct": false,
+      "predicted_podium": [
+        "HAM",
+        "ANT",
+        "RUS"
+      ],
+      "actual_podium": [
+        "ANT",
+        "LEC",
+        "VER"
+      ],
+      "podium_overlap": 1,
+      "mae": 3.033
+    },
+    {
+      "round": 11,
+      "race_name": "Hungarian Grand Prix",
+      "predicted_winner": "HAM",
+      "actual_winner": "NOR",
+      "winner_correct": false,
+      "predicted_podium": [
+        "HAM",
+        "LEC",
+        "ANT"
+      ],
+      "actual_podium": [
+        "NOR",
+        "VER",
+        "ANT"
+      ],
+      "podium_overlap": 1,
+      "mae": 3.398
+    },
+    {
+      "round": 12,
+      "race_name": "Dutch Grand Prix",
+      "predicted_winner": "HAM",
+      "actual_winner": "NOR",
+      "winner_correct": false,
+      "predicted_podium": [
+        "HAM",
+        "ANT",
+        "RUS"
+      ],
+      "actual_podium": [
+        "NOR",
+        "ANT",
+        "RUS"
+      ],
+      "podium_overlap": 2,
+      "mae": 3.153
+    },
+    {
+      "round": 13,
+      "race_name": "Italian Grand Prix",
+      "predicted_winner": "HAM",
+      "actual_winner": "ANT",
+      "winner_correct": false,
+      "predicted_podium": [
+        "HAM",
+        "LEC",
+        "RUS"
+      ],
+      "actual_podium": [
+        "ANT",
+        "RUS",
+        "VER"
+      ],
+      "podium_overlap": 1,
+      "mae": 2.732
+    },
+    {
+      "round": 14,
+      "race_name": "Spanish Grand Prix",
+      "predicted_winner": "ANT",
+      "actual_winner": "ANT",
+      "winner_correct": true,
+      "predicted_podium": [
+        "ANT",
+        "HAM",
+        "NOR"
+      ],
+      "actual_podium": [
+        "ANT",
+        "VER",
+        "NOR"
+      ],
+      "podium_overlap": 2,
+      "mae": 2.82
+    },
+    {
+      "round": 15,
+      "race_name": "Azerbaijan Grand Prix",
+      "predicted_winner": "RUS",
+      "actual_winner": "RUS",
+      "winner_correct": true,
+      "predicted_podium": [
+        "RUS",
+        "HAD",
+        "PIA"
+      ],
+      "actual_podium": [
+        "RUS",
+        "VER",
+        "HAD"
+      ],
+      "podium_overlap": 2,
+      "mae": 4.659
+    },
+    {
+      "round": 16,
+      "race_name": "Bahrain Grand Prix in Malaysia",
+      "predicted_winner": "ANT",
+      "actual_winner": "VER",
+      "winner_correct": false,
+      "predicted_podium": [
+        "ANT",
+        "HAM",
+        "VER"
+      ],
+      "actual_podium": [
+        "VER",
+        "ANT",
+        "HAM"
+      ],
+      "podium_overlap": 3,
+      "mae": 3.8
+    },
+    {
+      "round": 17,
+      "race_name": "Singapore Grand Prix",
+      "predicted_winner": "VER",
+      "actual_winner": "VER",
+      "winner_correct": true,
+      "predicted_podium": [
+        "VER",
+        "ANT",
+        "HAM"
+      ],
+      "actual_podium": [
+        "VER",
+        "LEC",
+        "ANT"
+      ],
+      "podium_overlap": 2,
+      "mae": 2.597
+    },
+    {
+      "round": 18,
+      "race_name": "United States Grand Prix",
+      "predicted_winner": "ANT",
+      "actual_winner": "ANT",
+      "winner_correct": true,
+      "predicted_podium": [
+        "ANT",
+        "HAD",
+        "VER"
+      ],
+      "actual_podium": [
+        "ANT",
+        "LEC",
+        "VER"
+      ],
+      "podium_overlap": 2,
+      "mae": 2.113
+    },
+    {
+      "round": 19,
+      "race_name": "Mexico City Grand Prix",
+      "predicted_winner": "ANT",
+      "actual_winner": "VER",
+      "winner_correct": false,
+      "predicted_podium": [
+        "ANT",
+        "HAM",
+        "LEC"
+      ],
+      "actual_podium": [
+        "VER",
+        "HAM",
+        "ANT"
+      ],
+      "podium_overlap": 2,
+      "mae": 3.385
+    },
+    {
+      "round": 20,
+      "race_name": "Brazilian Grand Prix",
+      "predicted_winner": "ANT",
+      "actual_winner": "NOR",
+      "winner_correct": false,
+      "predicted_podium": [
+        "ANT",
+        "NOR",
+        "LAW"
+      ],
+      "actual_podium": [
+        "NOR",
+        "VER",
+        "HAD"
+      ],
+      "podium_overlap": 1,
+      "mae": 2.418
+    },
+    {
+      "round": 21,
+      "race_name": "Las Vegas Grand Prix",
+      "predicted_winner": "VER",
+      "actual_winner": "VER",
+      "winner_correct": true,
+      "predicted_podium": [
+        "VER",
+        "ANT",
+        "NOR"
+      ],
+      "actual_podium": [
+        "VER",
+        "NOR",
+        "PIA"
+      ],
+      "podium_overlap": 2,
+      "mae": 4.016
+    },
+    {
+      "round": 22,
+      "race_name": "Qatar Grand Prix",
+      "predicted_winner": "ANT",
+      "actual_winner": "ANT",
+      "winner_correct": true,
+      "predicted_podium": [
+        "ANT",
+        "RUS",
+        "VER"
+      ],
+      "actual_podium": [
+        "ANT",
+        "RUS",
+        "PIA"
+      ],
+      "podium_overlap": 2,
+      "mae": 2.029
+    },
+    {
+      "round": 23,
+      "race_name": "Abu Dhabi Grand Prix",
+      "predicted_winner": "ANT",
+      "actual_winner": "VER",
+      "winner_correct": false,
+      "predicted_podium": [
+        "ANT",
+        "VER",
+        "HAD"
+      ],
+      "actual_podium": [
+        "VER",
+        "PIA",
+        "ANT"
+      ],
+      "podium_overlap": 2,
+      "mae": 2.494
+    }
+  ]
+}

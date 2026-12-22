@@ -9,8 +9,11 @@ __pycache__/
 dist/
 build/
 
-# Data & model cache
-backend/cache/
+# Data & model cache (commit core dataset & backtests; build model & fetch telemetry on server)
+backend/cache/*
+!backend/cache/f1_history.parquet
+!backend/cache/races.json
+!backend/cache/backtest_*.json
 
 # Frontend
 node_modules/
