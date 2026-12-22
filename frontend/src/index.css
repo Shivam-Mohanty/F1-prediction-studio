@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Pit-Wall Dark Theme — Centralized Design Tokens
+   Tweak these CSS custom properties to customize colors, typography, and radii.
+   ========================================================================== */
+:root {
+  /* Surface & Canvas Palette */
+  --bg-canvas: #0b0e14;
+  --bg-surface: #111620;
+  --bg-card: #151b27;
+  --bg-card-hover: #1b2333;
+  --bg-elevated: #1f293b;
+  --bg-input: #0e131c;
+
+  /* Borders */
+  --border-subtle: rgba(255, 255, 255, 0.07);
+  --border-default: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.2);
+
+  /* Typography Colors */
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+
+  /* F1 Brand Accent */
+  --accent-primary: #e10600;
+  --accent-primary-hover: #ff1e17;
+  --accent-primary-soft: rgba(225, 6, 0, 0.14);
+  --accent-primary-border: rgba(225, 6, 0, 0.4);
+
+  /* Semantic Status Colors */
+  --status-positive: #22c55e;
+  --status-positive-soft: rgba(34, 197, 94, 0.14);
+  --status-negative: #ef4444;
+  --status-negative-soft: rgba(239, 68, 68, 0.14);
+  --status-warning: #f59e0b;
+  --status-warning-soft: rgba(245, 158, 11, 0.14);
+  --status-info: #38bdf8;
+  --status-info-soft: rgba(56, 189, 248, 0.14);
+
+  /* Podium Metals */
+  --podium-gold: #facc15;
+  --podium-silver: #cbd5e1;
+  --podium-bronze: #d97706;
+
+  /* Chart Grid & Axis */
+  --chart-grid: rgba(148, 163, 184, 0.12);
+  --chart-axis: #64748b;
+  --chart-tooltip-bg: #0f141e;
+
+  /* Radii & Fonts */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100vh;
+  }
+
+  * {
+    border-color: var(--border-subtle);
+  }
+}
+
+/* Reusable Semantic Utility Classes */
+.pit-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+}
+
+.pit-card-elevated {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+}
+
+.pit-input {
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.pit-input:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 2px var(--accent-primary-soft);
+}
+
+.mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle Racing Grid Background Accent */
+.pit-bg-grid {
+  background-image:
+    radial-gradient(circle at 15% 0%, rgba(225, 6, 0, 0.08), transparent 40%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 100% 100%, 40px 40px, 40px 40px;
+}
+
+/* Custom Range Slider for What-If Simulator */
+input[type='range'].pit-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--bg-elevated);
+  outline: none;
+}
+
+input[type='range'].pit-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: var(--accent-primary);
+  border: 2px solid var(--text-primary);
+  cursor: pointer;
+  transition: transform 120ms ease;
+}
+
+input[type='range'].pit-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+/* Subtle dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #273145;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #384661;
+}
